@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calmaê – Diário de Humor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="diario.css">
+</head>
+<body>
+
+  <!-- Barra de Navegação Superior -->
+  <header class="navbar">
+    <a href="home.html" class="logo" title="Voltar para a Home">
+      <span class="logo-icon"></span>
+      <span class="logo-text">Calmaê</span>
+    </a>
+
+    <nav class="nav-menu">
+      <button class="nav-pill" data-page="chat.html">Chat</button>
+      <button class="nav-pill" data-page="rede-apoio.html">Rede de Apoio</button>
+      <button class="nav-pill" data-page="perfil.html">Perfil</button>
+    </nav>
+  </header>
+
+  <!-- Conteúdo Principal -->
+  <main class="diary-section">
+    <!-- Ondas decorativas de fundo -->
+    <div class="bg-wave wave-1"></div>
+    <div class="bg-wave wave-2"></div>
+    <div class="water-ripple"></div>
+
+    <div class="container">
+      <h1 class="page-title">Diário de Humor</h1>
+
+      <!-- Área de Avatar + Caixa de Texto -->
+      <div class="entry-row">
+        <div class="user-profile-box">
+          <img src="mariana-perfil.jpg" alt="Foto de perfil de Mariana" class="user-avatar" onerror="this.src='mariana-sentada.png'">
+          <span id="userNameDisplay" class="user-name">Mariana</span>
+        </div>
+
+        <div class="journal-box">
+          <label for="journalText" class="journal-prompt">
+            O que está acontecendo? Como você se sente?<br>
+            (Escreva ou use o microfone) - Conte-nos mais<br>
+            detalhes sobre o seu dia...
+          </label>
+
+          <div class="input-bottom-row">
+            <textarea 
+              id="journalText" 
+              rows="2" 
+              placeholder="Digite sua mensagem..."
+            ></textarea>
+
+            <div class="box-actions">
+              <button type="button" id="btnMic" class="icon-btn" title="Gravar por voz">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z"/>
+                </svg>
+              </button>
+
+              <button type="button" id="btnQuickSend" class="icon-btn" title="Concluir texto">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M3 4l18 8-18 8 3.5-8L3 4z"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Seletor de Humor -->
+      <div class="mood-card">
+        <div class="mood-options">
+          <button type="button" class="mood-btn" data-mood="Ótimo">
+            <span class="emoji mood-otimo">😊</span>
+            <span class="mood-label">Ótimo</span>
+          </button>
+          <button type="button" class="mood-btn" data-mood="Bem">
+            <span class="emoji mood-bem">🙂</span>
+            <span class="mood-label">Bem</span>
+          </button>
+          <button type="button" class="mood-btn" data-mood="Neutro">
+            <span class="emoji mood-neutro">😐</span>
+            <span class="mood-label">Neutro</span>
+          </button>
+          <button type="button" class="mood-btn active" data-mood="Ansioso">
+            <span class="emoji mood-ansioso">😟</span>
+            <span class="mood-label">Ansioso</span>
+          </button>
+          <button type="button" class="mood-btn" data-mood="Triste">
+            <span class="emoji mood-triste">😢</span>
+            <span class="mood-label">Triste</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mensagem de confirmação -->
+      <p id="statusMessage" class="status-message"></p>
+
+      <!-- Botão Salvar Registro -->
+      <button type="button" id="btnSalvar" class="btn-salvar">Salvar Registro</button>
+
+      <!-- Lista de Registros Anteriores (aparece ao salvar) -->
+      <div id="savedEntriesContainer" class="saved-entries"></div>
+    </div>
+
+    <!-- Aviso Ético Inferior -->
+    <p class="disclaimer">
+      *IA de apoio, não substitui profissional de saúde mental.
+    </p>
+  </main>
+
+  <script src="diario.js"></script>
+</body>
+</html>

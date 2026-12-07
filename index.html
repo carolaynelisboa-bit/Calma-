@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calmaê – Seu Refúgio Digital para o Bem-Estar Emocional</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Cabeçalho -->
+  <header class="navbar">
+    <div class="logo">
+      <span class="logo-icon"></span>
+      <span class="logo-text">Calmaê</span>
+    </div>
+  </header>
+
+  <!-- Conteúdo Principal -->
+  <main class="hero-section">
+    <!-- Ondas decorativas no fundo -->
+    <div class="bg-wave wave-1"></div>
+    <div class="bg-wave wave-2"></div>
+    <div class="water-ripple"></div>
+
+    <div class="container">
+      <!-- Lado Esquerdo: Textos e Botão -->
+      <div class="hero-content">
+        <h1>Seu Refúgio Digital para<br>o Bem-Estar Emocional.</h1>
+        <p class="subtitle">
+          Acolhimento humanizado e IA responsável, desenhados especialmente para você. 
+          Acesse ferramentas de autocontrole, chat de apoio e muito mais.
+        </p>
+        <button id="btnComecar" class="btn-primary">começar</button>
+      </div>
+
+      <!-- Lado Direito: Card de Humor + Mariana -->
+      <div class="hero-visual">
+        <!-- Seletor de Humor Interativo -->
+        <div class="mood-card" id="moodCard">
+          <div class="mood-options">
+            <button class="mood-btn" data-mood="Ótimo" title="Ótimo">
+              <span class="emoji mood-otimo">😊</span>
+              <span class="mood-label">Ótimo</span>
+            </button>
+            <button class="mood-btn" data-mood="Bem" title="Bem">
+              <span class="emoji mood-bem">🙂</span>
+              <span class="mood-label">Bem</span>
+            </button>
+            <button class="mood-btn" data-mood="Neutro" title="Neutro">
+              <span class="emoji mood-neutro">😐</span>
+              <span class="mood-label">Neutro</span>
+            </button>
+            <button class="mood-btn" data-mood="Ansioso" title="Ansioso">
+              <span class="emoji mood-ansioso">😟</span>
+              <span class="mood-label">Ansioso</span>
+            </button>
+            <button class="mood-btn" data-mood="Triste" title="Triste">
+              <span class="emoji mood-triste">😢</span>
+              <span class="mood-label">Triste</span>
+            </button>
+          </div>
+          <p id="moodFeedback" class="mood-feedback"></p>
+        </div>
+
+        <!-- Ilustração da Mariana -->
+        <div class="avatar-wrapper">
+          <img src="avatar/avatar.sentado.png" alt="Mariana apontando para o seletor de humor" class="avatar-img">
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Rodapé Ético -->
+  <footer class="footer">
+    <div class="footer-content">
+      <p>© 2026 Calmaê. Todos os direitos reservados.</p>
+      <p class="disclaimer">
+        Atenção: Sou uma IA de apoio e não substituo um psicólogo ou profissional de saúde mental.
+      </p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

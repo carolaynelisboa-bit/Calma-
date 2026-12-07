@@ -1,0 +1,250 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Nunito', sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #eff6fc 0%, #d8e9f7 65%, #c5def2 100%);
+  color: #2c4a6e;
+  position: relative;
+  overflow-x: hidden;
+  padding: 24px 20px;
+}
+
+/* Ondas decorativas no fundo */
+.bg-wave {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(154, 198, 235, 0.28);
+  pointer-events: none;
+}
+
+.wave-top-right {
+  width: 550px;
+  height: 550px;
+  top: -150px;
+  right: -120px;
+}
+
+.wave-bottom-left {
+  width: 500px;
+  height: 500px;
+  bottom: -180px;
+  left: -100px;
+}
+
+/* Ondulação de água */
+.water-ripple {
+  position: absolute;
+  bottom: 22%;
+  left: 55%;
+  transform: translateX(-50%);
+  width: 480px;
+  height: 100px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(255,255,255,0.45) 0%, rgba(145,190,228,0.2) 50%, transparent 75%);
+  box-shadow: 0 0 0 18px rgba(255, 255, 255, 0.14), 0 0 0 38px rgba(160, 200, 235, 0.1);
+  pointer-events: none;
+}
+
+/* Container Principal */
+.register-container {
+  max-width: 1100px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+}
+
+/* Avatar à Esquerda */
+.avatar-section {
+  position: absolute;
+  left: 2%;
+  bottom: -10px;
+}
+
+.avatar-img {
+  max-width: 260px;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 12px 18px rgba(44, 74, 110, 0.14));
+}
+
+/* Área Central */
+.form-section {
+  width: 100%;
+  max-width: 470px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 10px;
+}
+
+.logo-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 9px solid #6ba4d9;
+  border-right-color: transparent;
+  display: inline-block;
+  transform: rotate(-15deg);
+}
+
+.logo-text {
+  font-size: 2.6rem;
+  font-weight: 800;
+  color: #2b4466;
+  letter-spacing: -0.5px;
+}
+
+.page-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #365a85;
+  margin-bottom: 26px;
+}
+
+/* Formulário e Inputs */
+.register-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+.input-group {
+  width: 100%;
+  background-color: #f8f7f4;
+  border-radius: 50px;
+  padding: 13px 22px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 4px 14px rgba(44, 74, 110, 0.06);
+  border: 2px solid transparent;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.input-group:focus-within {
+  border-color: #6ba4d9;
+  box-shadow: 0 6px 18px rgba(107, 164, 217, 0.2);
+}
+
+.input-icon {
+  width: 20px;
+  height: 20px;
+  color: #466992;
+  flex-shrink: 0;
+}
+
+.input-group input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 1rem;
+  color: #2c4a6e;
+  font-weight: 600;
+}
+
+.input-group input::placeholder {
+  color: #7c96b3;
+  font-weight: 500;
+}
+
+/* Termos de Uso */
+.terms-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #365a85;
+  margin-top: 4px;
+  cursor: pointer;
+}
+
+.terms-label input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: #5b4ce2;
+  cursor: pointer;
+}
+
+.terms-label a {
+  color: #365a85;
+  text-decoration: underline;
+  font-weight: 700;
+}
+
+.terms-label a:hover {
+  color: #5b4ce2;
+}
+
+.form-message {
+  font-size: 0.85rem;
+  font-weight: 700;
+  min-height: 18px;
+}
+
+/* Botão Criar Conta */
+.btn-criar {
+  background-color: #5b4ce2;
+  color: #ffffff;
+  border: none;
+  padding: 12px 46px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  border-radius: 50px;
+  cursor: pointer;
+  text-decoration: underline;
+  box-shadow: 0 6px 18px rgba(91, 76, 226, 0.3);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-criar:hover {
+  background-color: #493ad1;
+  transform: translateY(-2px);
+}
+
+/* Aviso Ético */
+.disclaimer {
+  margin-top: 22px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #365a85;
+}
+
+/* Responsividade */
+@media (max-width: 920px) {
+  .register-container {
+    flex-direction: column;
+  }
+
+  .avatar-section {
+    position: static;
+    margin-bottom: 15px;
+  }
+
+  .avatar-img {
+    max-width: 170px;
+  }
+}

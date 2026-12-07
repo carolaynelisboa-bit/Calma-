@@ -1,0 +1,252 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Nunito', sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #eff6fc 0%, #d8e9f7 65%, #c5def2 100%);
+  color: #2c4a6e;
+  position: relative;
+  overflow: hidden;
+  padding: 20px;
+}
+
+/* Ondas decorativas no fundo */
+.bg-wave {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(154, 198, 235, 0.28);
+  pointer-events: none;
+}
+
+.wave-top-right {
+  width: 550px;
+  height: 550px;
+  top: -150px;
+  right: -120px;
+}
+
+.wave-bottom-left {
+  width: 500px;
+  height: 500px;
+  bottom: -180px;
+  left: -100px;
+}
+
+/* Ondulação de água centralizada */
+.water-ripple {
+  position: absolute;
+  bottom: 18%;
+  left: 55%;
+  transform: translateX(-50%);
+  width: 480px;
+  height: 100px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(255,255,255,0.45) 0%, rgba(145,190,228,0.2) 50%, transparent 75%);
+  box-shadow: 0 0 0 18px rgba(255, 255, 255, 0.14), 0 0 0 38px rgba(160, 200, 235, 0.1);
+  pointer-events: none;
+}
+
+/* Container Principal */
+.login-container {
+  max-width: 1100px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+}
+
+/* Avatar à Esquerda */
+.avatar-section {
+  position: absolute;
+  left: 2%;
+  bottom: -20px;
+}
+
+.avatar-img {
+  max-width: 270px;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 12px 18px rgba(44, 74, 110, 0.14));
+}
+
+/* Área Central do Formulário */
+.form-section {
+  width: 100%;
+  max-width: 460px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+
+.logo-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 9px solid #6ba4d9;
+  border-right-color: transparent;
+  display: inline-block;
+  transform: rotate(-15deg);
+}
+
+.logo-text {
+  font-size: 2.6rem;
+  font-weight: 800;
+  color: #2b4466;
+  letter-spacing: -0.5px;
+}
+
+.welcome-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #365a85;
+  margin-bottom: 34px;
+}
+
+/* Formulário e Inputs */
+.login-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.input-group {
+  width: 100%;
+  background-color: #f8f7f4;
+  border-radius: 50px;
+  padding: 14px 22px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 4px 14px rgba(44, 74, 110, 0.06);
+  border: 2px solid transparent;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.input-group:focus-within {
+  border-color: #6ba4d9;
+  box-shadow: 0 6px 18px rgba(107, 164, 217, 0.2);
+}
+
+.input-icon {
+  width: 20px;
+  height: 20px;
+  color: #466992;
+  flex-shrink: 0;
+}
+
+.input-group input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 1rem;
+  color: #2c4a6e;
+  font-weight: 600;
+}
+
+.input-group input::placeholder {
+  color: #7c96b3;
+  font-weight: 500;
+}
+
+.forgot-link {
+  font-size: 0.78rem;
+  color: #4b6e96;
+  text-decoration: underline;
+  white-space: nowrap;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+.forgot-link:hover {
+  color: #5b4ce2;
+}
+
+.form-message {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #5b4ce2;
+  min-height: 18px;
+}
+
+/* Botão Entrar */
+.btn-entrar {
+  background-color: #5b4ce2;
+  color: #ffffff;
+  border: none;
+  padding: 12px 54px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  border-radius: 50px;
+  cursor: pointer;
+  text-decoration: underline;
+  box-shadow: 0 6px 18px rgba(91, 76, 226, 0.3);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+  margin-top: 4px;
+}
+
+.btn-entrar:hover {
+  background-color: #493ad1;
+  transform: translateY(-2px);
+}
+
+/* Links e Aviso Ético */
+.register-text {
+  margin-top: 26px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #365a85;
+  text-decoration: underline;
+}
+
+.register-text a {
+  color: #365a85;
+  transition: color 0.2s ease;
+}
+
+.register-text a:hover {
+  color: #5b4ce2;
+}
+
+.disclaimer {
+  margin-top: 22px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #365a85;
+}
+
+/* Responsividade para Celulares e Tablets */
+@media (max-width: 920px) {
+  .login-container {
+    flex-direction: column;
+  }
+
+  .avatar-section {
+    position: static;
+    margin-bottom: 15px;
+  }
+
+  .avatar-img {
+    max-width: 180px;
+  }
+}
