@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calmaê – Contato de Apoio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="contato-apoio.css">
+</head>
+<body>
+
+  <!-- Barra de Navegação Superior -->
+  <header class="navbar">
+    <a href="home.html" class="logo" title="Voltar para a Home">
+      <span class="logo-icon"></span>
+      <span class="logo-text">Calmaê</span>
+    </a>
+
+    <nav class="nav-menu">
+      <button type="button" class="nav-pill" onclick="window.location.href='rede-apoio.html'">&lsaquo; Voltar à Rede</button>
+      <button type="button" class="nav-pill" onclick="window.location.href='chat.html'">Chat IA</button>
+      <button type="button" class="nav-pill" onclick="window.location.href='perfil.html'">Perfil</button>
+    </nav>
+  </header>
+
+  <!-- Conteúdo Principal -->
+  <main class="comm-section">
+    <div class="bg-wave wave-1"></div>
+    <div class="bg-wave wave-2"></div>
+
+    <div class="container">
+      <!-- Seletor de Modo Rápido no Topo -->
+      <div class="mode-switcher">
+        <button type="button" class="mode-tab" data-mode="ligar">📞 Ligação de Voz</button>
+        <button type="button" class="mode-tab" data-mode="conversar">💬 Conversa</button>
+        <button type="button" class="mode-tab" data-mode="video">📹 Videochamada</button>
+      </div>
+
+      <!-- MODO 1: LIGAÇÃO DE VOZ -->
+      <section id="viewLigar" class="comm-card call-card hidden">
+        <div class="pulse-avatar">
+          <span id="callAvatarEmoji">👩</span>
+        </div>
+        <h1 id="callContactName" class="contact-title">Mãe</h1>
+        <p id="callStatus" class="call-status">Chamando...</p>
+        <span id="callTimer" class="call-timer">00:00</span>
+
+        <div class="call-controls">
+          <button type="button" id="btnMuteCall" class="control-btn" title="Silenciar microfone">
+            🎤 <span>Mutar</span>
+          </button>
+          <button type="button" id="btnSpeakerCall" class="control-btn" title="Viva-voz">
+            🔊 <span>Viva-voz</span>
+          </button>
+          <button type="button" id="btnEndCall" class="control-btn end-btn" title="Encerrar ligação">
+            📵 <span>Desligar</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- MODO 2: CONVERSA POR MENSAGEM -->
+      <section id="viewConversar" class="comm-card chat-card hidden">
+        <div class="chat-header">
+          <div class="chat-contact-info">
+            <span id="chatAvatarEmoji" class="mini-avatar">👩</span>
+            <div>
+              <h2 id="chatContactName">Mãe</h2>
+              <span class="online-tag">● Online agora</span>
+            </div>
+          </div>
+          <div class="chat-quick-actions">
+            <button type="button" class="mini-icon-btn" onclick="trocarModo('ligar')" title="Ligar">📞</button>
+            <button type="button" class="mini-icon-btn" onclick="trocarModo('video')" title="Vídeo">📹</button>
+          </div>
+        </div>
+
+        <div id="directMessages" class="direct-messages"></div>
+
+        <form id="directChatForm" class="direct-input-bar">
+          <input type="text" id="directInput" placeholder="Escreva sua mensagem de apoio..." autocomplete="off">
+          <button type="submit" class="send-btn">Enviar ➤</button>
+        </form>
+      </section>
+
+      <!-- MODO 3: VIDEOCHAMADA -->
+      <section id="viewVideo" class="comm-card video-card hidden">
+        <div class="video-stage">
+          <!-- Tela Principal do Contato -->
+          <div class="remote-video">
+            <div class="remote-avatar-box">
+              <span id="videoAvatarEmoji">👨‍⚕️</span>
+            </div>
+            <div class="remote-label">
+              <strong id="videoContactName">Dr. Silva (Psicólogo)</strong>
+              <span id="videoTimer">00:00</span>
+            </div>
+          </div>
+
+          <!-- Câmera Pequena do Usuário (Picture-in-Picture) -->
+          <div class="local-video">
+            <video id="webcamPreview" autoplay muted playsinline></video>
+            <span id="webcamFallback" class="webcam-fallback">Você 📷</span>
+          </div>
+        </div>
+
+        <div class="call-controls">
+          <button type="button" id="btnToggleMicVideo" class="control-btn">
+            🎤 <span>Áudio</span>
+          </button>
+          <button type="button" id="btnToggleCam" class="control-btn">
+            🎥 <span>Câmera</span>
+          </button>
+          <button type="button" id="btnEndVideo" class="control-btn end-btn">
+            📵 <span>Encerrar</span>
+          </button>
+        </div>
+      </section>
+
+      <p class="disclaimer">
+        *Canal direto com sua rede de confiança. Em emergências, ligue 188 (CVV).
+      </p>
+    </div>
+  </main>
+
+  <script src="contato-apoio.js"></script>
+</body>
+</html>

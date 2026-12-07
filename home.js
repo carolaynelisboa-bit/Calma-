@@ -5,7 +5,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const btnRespiracao = document.getElementById('btnRespiracao');
   const navPills = document.querySelectorAll('.nav-pill');
 
-  // Personaliza a saudação com o nome salvo no login/cadastro
   const nomeSalvo = localStorage.getItem('calmae_usuario_nome') || 'Mariana';
   saudacaoUsuario.textContent = `Oi, ${nomeSalvo}!`;
 
@@ -17,7 +16,6 @@ document.addEventListener('DOMContentLoaded', () => {
     'Triste': 'Sinto muito que esteja assim. Você pode desabafar no Chat ou acionar sua Rede de Apoio.'
   };
 
-  // Marca automaticamente o humor caso já tenha sido escolhido na primeira tela
   const humorAnterior = localStorage.getItem('calmae_humor_atual');
   if (humorAnterior) {
     moodButtons.forEach((btn) => {
@@ -28,7 +26,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Clique nos botões de humor
   moodButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
       moodButtons.forEach((b) => b.classList.remove('active'));
@@ -40,21 +37,15 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Botões do menu superior
+  // Todos os botões do menu superior navegam diretamente
   navPills.forEach((pill) => {
     pill.addEventListener('click', () => {
       const destino = pill.getAttribute('data-page');
-      const nomeSecao = pill.textContent;
-
-      if (destino === 'diario.html') {
-        window.location.href = 'diario.html';
-      } else {
-        alert(`Abrindo a tela "${nomeSecao}" (${destino})...`);
-      }
+      window.location.href = destino;
     });
   });
 
-  // Botão "Começar >" abre diretamente a tela de Respiração Guiada
+  // Botão "Começar >" abre a Respiração Guiada
   btnRespiracao.addEventListener('click', () => {
     window.location.href = 'respiracao.html';
   });

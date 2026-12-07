@@ -17,7 +17,6 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
-    // Se ainda não houver nome salvo, pega a primeira parte do e-mail
     if (!localStorage.getItem('calmae_usuario_nome')) {
       const nomeExtraido = email.split('@')[0];
       const nomeFormatado = nomeExtraido.charAt(0).toUpperCase() + nomeExtraido.slice(1);
@@ -25,22 +24,21 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     localStorage.setItem('calmae_usuario_email', email);
-
     formMessage.style.color = '#5b4ce2';
     formMessage.textContent = 'Entrando no Calmaê...';
 
-    setTimeout(() => {
-      window.location.href = 'home.html';
-    }, 600);
+    window.location.href = 'home.html';
   });
 
   forgotPassword.addEventListener('click', (e) => {
     e.preventDefault();
     const email = emailInput.value.trim();
     if (email) {
-      alert(`Enviamos um link de recuperação de senha para: ${email}`);
+      formMessage.style.color = '#5b4ce2';
+      formMessage.textContent = `Link de recuperação enviado para: ${email}`;
     } else {
-      alert('Digite seu e-mail no campo acima primeiro para recuperar a senha.');
+      formMessage.style.color = '#d9534f';
+      formMessage.textContent = 'Digite seu e-mail acima primeiro para recuperar a senha.';
       emailInput.focus();
     }
   });

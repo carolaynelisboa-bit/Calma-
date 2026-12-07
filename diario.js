@@ -7,34 +7,45 @@ document.addEventListener('DOMContentLoaded', () => {
   const btnSalvar = document.getElementById('btnSalvar');
   const statusMessage = document.getElementById('statusMessage');
   const savedEntriesContainer = document.getElementById('savedEntriesContainer');
-  const navPills = document.querySelectorAll('.nav-pill');
 
-  // Exibe o nome do usuário logado
+  // Exibe o nome do usuário salvo
   const nomeSalvo = localStorage.getItem('calmae_usuario_nome') || 'Mariana';
-  userNameDisplay.textContent = nomeSalvo;
+  if (userNameDisplay) userNameDisplay.textContent = nomeSalvo;
 
-  let humorSelecionado = 'Ansioso';
+  let humorSelecionado = localStorage.getItem('calmae_humor_atual') || 'Ansioso';
 
-  // Seleção de humor
+  // Marca o emoji inicial e ativa o clique nos 5 humores
   moodButtons.forEach((btn) => {
+    if (btn.getAttribute('data-mood') === humorSelecionado) {
+      moodButtons.forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
     btn.addEventListener('click', () => {
       moodButtons.forEach((b) => b.classList.remove('active'));
       btn.classList.add('active');
       humorSelecionado = btn.getAttribute('data-mood');
+      statusMessage.style.color = '#5b4ce2';
+      statusMessage.textContent = `Humor selecionado: ${humorSelecionado}`;
     });
   });
 
-  // Reconhecimento de voz no botão do microfone
+  // Reconhecimento de voz no microfone
   const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (SpeechRecognition) {
+  if (SpeechRecognition && btnMic) {
     const recognition = new SpeechRecognition();
     recognition.lang = 'pt-BR';
     recognition.continuous = false;
 
     btnMic.addEventListener('click', () => {
-      btnMic.classList.add('recording');
-      statusMessage.textContent = 'Ouvindo... pode falar como está se sentindo.';
-      recognition.start();
+      try {
+        btnMic.classList.add('recording');
+        statusMessage.style.color = '#5b4ce2';
+        statusMessage.textContent = 'Ouvindo... pode falar como está se sentindo.';
+        recognition.start();
+      } catch (e) {
+        btnMic.classList.remove('recording');
+      }
     });
 
     recognition.onresult = (event) => {
@@ -44,40 +55,23 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     recognition.onerror = () => {
-      statusMessage.textContent = 'Não foi possível captar o áudio. Verifique o microfone.';
+      statusMessage.style.color = '#d9534f';
+      statusMessage.textContent = 'Não foi possível captar o áudio. Digite sua mensagem ao lado.';
     };
 
     recognition.onend = () => {
       btnMic.classList.remove('recording');
     };
-  } else {
+  } else if (btnMic) {
     btnMic.addEventListener('click', () => {
-      alert('Seu navegador não suporta ditado por voz. Digite sua mensagem no campo ao lado.');
+      statusMessage.style.color = '#5b4ce2';
+      statusMessage.textContent = 'Microfone indisponível neste navegador. Digite seu texto ao lado.';
+      journalText.focus();
     });
   }
 
-  // Ícone de envio rápido na caixa de texto
-  btnQuickSend.addEventListener('click', () => {
-    btnSalvar.click();
-  });
-
-  // Carrega registros salvos anteriormente
-  function renderizarRegistros() {
-    const registros = JSON.parse(localStorage.getItem('calmae_diario_registros') || '[]');
-    savedEntriesContainer.innerHTML = '';
-
-    registros.slice(0, 3).forEach((reg) => {
-      const item = document.createElement('div');
-      item.className = 'entry-item';
-      item.innerHTML = `<strong>${reg.humor}</strong> (${reg.data}): ${reg.texto}`;
-      savedEntriesContainer.appendChild(item);
-    });
-  }
-
-  renderizarRegistros();
-
-  // Botão Salvar Registro
-  btnSalvar.addEventListener('click', () => {
+  // Função para salvar o registro
+  function salvarRegistroDiario() {
     const texto = journalText.value.trim();
 
     if (!texto) {
@@ -109,14 +103,28 @@ document.addEventListener('DOMContentLoaded', () => {
     statusMessage.textContent = `Registro salvo com sucesso! Humor: ${humorSelecionado}.`;
 
     renderizarRegistros();
-  });
+  }
 
-  // Navegação dos botões do topo
-  navPills.forEach((pill) => {
-    pill.addEventListener('click', () => {
-      const destino = pill.getAttribute('data-page');
-      const nomeSecao = pill.textContent;
-      alert(`Abrindo a tela "${nomeSecao}" (${destino})...`);
+  function renderizarRegistros() {
+    if (!savedEntriesContainer) return;
+    const registros = JSON.parse(localStorage.getItem('calmae_diario_registros') || '[]');
+    savedEntriesContainer.innerHTML = '';
+
+    registros.slice(0, 3).forEach((reg) => {
+      const item = document.createElement('div');
+      item.className = 'entry-item';
+      item.innerHTML = `<strong>${reg.humor}</strong> (${reg.data}): ${reg.texto}`;
+      savedEntriesContainer.appendChild(item);
     });
-  });
+  }
+
+  renderizarRegistros();
+
+  if (btnSalvar) {
+    btnSalvar.addEventListener('click', salvarRegistroDiario);
+  }
+
+  if (btnQuickSend) {
+    btnQuickSend.addEventListener('click', salvarRegistroDiario);
+  }
 });

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calmaê – Rede de Apoio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="rede-apoio.css">
+</head>
+<body>
+
+  <!-- Barra de Navegação Superior -->
+  <header class="navbar">
+    <a href="home.html" class="logo" title="Voltar para a Home">
+      <span class="logo-icon"></span>
+      <span class="logo-text">Calmaê</span>
+    </a>
+
+    <nav class="nav-menu">
+      <button class="nav-pill" data-page="chat.html">Chat</button>
+      <button class="nav-pill" data-page="diario.html">Diário de Humor</button>
+      <button class="nav-pill" data-page="perfil.html">Perfil</button>
+    </nav>
+  </header>
+
+  <!-- Conteúdo Principal -->
+  <main class="support-section">
+    <div class="bg-wave wave-1"></div>
+    <div class="bg-wave wave-2"></div>
+
+    <div class="container">
+      <!-- Título e Subtítulo Ético -->
+      <div class="header-titles">
+        <h1 class="page-title">Rede de Apoio</h1>
+        <p class="ethics-subtitle">*IA de apoio, não substitui profissional de saúde mental.</p>
+      </div>
+
+      <!-- Conteúdo Central com Avatar à Esquerda -->
+      <div class="content-wrapper">
+        <!-- Ilustração da Mariana com Telemóvel -->
+        <div class="avatar-column">
+          <img src="avatar/celular.png" alt="Mariana segurando o telemóvel" class="avatar-img" onerror="this.src='mariana-sentada.png'">
+        </div>
+
+        <!-- Cartão Central de Contatos -->
+        <div class="support-card">
+          <h2 class="card-heading">Pessoas de confiança que podem te ajudar.</h2>
+
+          <div class="contacts-list">
+            <!-- Contato 1: Mãe -->
+            <div class="contact-row">
+              <div class="contact-avatar">
+                <svg viewBox="0 0 100 100" width="100%" height="100%">
+                  <circle cx="50" cy="50" r="50" fill="#fde68a"/>
+                  <circle cx="50" cy="38" r="17" fill="#f3c6a5"/>
+                  <path d="M22 92 C22 68, 78 68, 78 92" fill="#f8fafc"/>
+                  <path d="M30 40 C28 14, 72 14, 70 40 L72 64 L63 64 L63 42 L37 42 L37 64 L28 64 Z" fill="#926c44"/>
+                  <circle cx="44" cy="38" r="2" fill="#2b1b17"/>
+                  <circle cx="56" cy="38" r="2" fill="#2b1b17"/>
+                  <path d="M45 45 Q50 50 55 45" stroke="#2b1b17" stroke-width="2" fill="none" stroke-linecap="round"/>
+                </svg>
+              </div>
+
+              <div class="contact-pill">
+                <div class="contact-info" data-contact="Mãe" title="Clique para editar o número">
+                  <strong>Mãe</strong>
+                  <span class="phone-number">(xx) xxxxx-xxxx</span>
+                </div>
+
+                <div class="contact-actions">
+                  <button type="button" class="action-circle" data-action="Ligar" data-name="Mãe" title="Ligar para Mãe">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/>
+                    </svg>
+                  </button>
+                  <button type="button" class="action-circle" data-action="Mensagem" data-name="Mãe" title="Enviar mensagem para Mãe">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zM6 9h12v2H6V9zm8 5H6v-2h8v2zm4-6H6V6h12v2z"/>
+                    </svg>
+                  </button>
+                  <button type="button" class="action-circle" data-action="Videochamada" data-name="Mãe" title="Videochamada com Mãe">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M17 10.5V7a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5l4 4v-11l-4 4z"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Contato 2: Dr. Silva (Psicólogo) -->
+            <div class="contact-row">
+              <div class="contact-avatar">
+                <svg viewBox="0 0 100 100" width="100%" height="100%">
+                  <circle cx="50" cy="50" r="50" fill="#dbeafe"/>
+                  <circle cx="50" cy="39" r="17" fill="#eab696"/>
+                  <path d="M22 92 C22 68, 78 68, 78 92" fill="#ffffff"/>
+                  <path d="M44 68 L50 84 L56 68" fill="#3b82f6"/>
+                  <path d="M33 34 C33 18, 67 18, 67 34 C67 28, 33 28, 33 34 Z" fill="#1e293b"/>
+                  <circle cx="44" cy="39" r="2" fill="#1e293b"/>
+                  <circle cx="56" cy="39" r="2" fill="#1e293b"/>
+                  <path d="M45 46 Q50 50 55 46" stroke="#1e293b" stroke-width="2" fill="none" stroke-linecap="round"/>
+                </svg>
+              </div>
+
+              <div class="contact-pill">
+                <div class="contact-info" data-contact="Dr. Silva (Psicólogo)" title="Clique para editar o número">
+                  <strong>Dr. Silva <em>(Psicólogo)</em></strong>
+                  <span class="phone-number">(xx) xxxxx-xxxx</span>
+                </div>
+
+                <div class="contact-actions">
+                  <button type="button" class="action-circle" data-action="Ligar" data-name="Dr. Silva (Psicólogo)" title="Ligar para Dr. Silva">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/>
+                    </svg>
+                  </button>
+                  <button type="button" class="action-circle" data-action="Mensagem" data-name="Dr. Silva (Psicólogo)" title="Enviar mensagem para Dr. Silva">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zM6 9h12v2H6V9zm8 5H6v-2h8v2zm4-6H6V6h12v2z"/>
+                    </svg>
+                  </button>
+                  <button type="button" class="action-circle" data-action="Videochamada" data-name="Dr. Silva (Psicólogo)" title="Videochamada com Dr. Silva">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M17 10.5V7a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5l4 4v-11l-4 4z"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Contato 3: Maria (Amiga) -->
+            <div class="contact-row">
+              <div class="contact-avatar">
+                <svg viewBox="0 0 100 100" width="100%" height="100%">
+                  <circle cx="50" cy="50" r="50" fill="#fce7f3"/>
+                  <circle cx="50" cy="39" r="17" fill="#d99b78"/>
+                  <path d="M22 92 C22 68, 78 68, 78 92" fill="#6366f1"/>
+                  <path d="M31 38 C29 14, 71 14, 69 38 L71 62 L62 62 L62 42 L38 42 L38 62 L29 62 Z" fill="#1e1b18"/>
+                  <circle cx="44" cy="39" r="2" fill="#1e1b18"/>
+                  <circle cx="56" cy="39" r="2" fill="#1e1b18"/>
+                  <path d="M44 46 Q50 52 56 46" stroke="#1e1b18" stroke-width="2" fill="none" stroke-linecap="round"/>
+                </svg>
+              </div>
+
+              <div class="contact-pill">
+                <div class="contact-info" data-contact="Maria (Amiga)" title="Clique para editar o número">
+                  <strong>Maria <em>(Amiga)</em></strong>
+                  <span class="phone-number">(xx) xxxxx-xxxx</span>
+                </div>
+
+                <div class="contact-actions">
+                  <button type="button" class="action-circle" data-action="Ligar" data-name="Maria (Amiga)" title="Ligar para Maria">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/>
+                    </svg>
+                  </button>
+                  <button type="button" class="action-circle" data-action="Mensagem" data-name="Maria (Amiga)" title="Enviar mensagem para Maria">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zM6 9h12v2H6V9zm8 5H6v-2h8v2zm4-6H6V6h12v2z"/>
+                    </svg>
+                  </button>
+                  <button type="button" class="action-circle" data-action="Videochamada" data-name="Maria (Amiga)" title="Videochamada com Maria">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M17 10.5V7a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5l4 4v-11l-4 4z"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Botão Vermelho de Emergência CVV -->
+          <button type="button" id="btnCVV" class="btn-emergency">
+            <span>Recursos de Emergência</span>
+            <strong>Ligar para CVV (188)</strong>
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="rede-apoio.js"></script>
+</body>
+</html>

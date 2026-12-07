@@ -84,20 +84,16 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
+  // Botão "Sair" volta para a Home
   btnSair.addEventListener('click', () => {
     window.location.href = 'home.html';
   });
 
+  // Todos os botões do menu superior navegam diretamente
   navPills.forEach((pill) => {
     pill.addEventListener('click', () => {
       const destino = pill.getAttribute('data-page');
-      const nomeSecao = pill.textContent;
-
-      if (destino === 'diario.html') {
-        window.location.href = 'diario.html';
-      } else {
-        alert(`Abrindo a tela "${nomeSecao}" (${destino})...`);
-      }
+      window.location.href = destino;
     });
   });
 });

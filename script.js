@@ -15,14 +15,14 @@ document.addEventListener('DOMContentLoaded', () => {
     btn.addEventListener('click', () => {
       moodButtons.forEach((b) => b.classList.remove('active'));
       btn.classList.add('active');
-      
+
       const humorEscolhido = btn.getAttribute('data-mood');
       moodFeedback.textContent = mensagensHumor[humorEscolhido];
       localStorage.setItem('calmae_humor_atual', humorEscolhido);
     });
   });
 
-  // Botão "começar" agora abre a tela de Login
+  // Botão "começar" abre o Login
   btnComecar.addEventListener('click', () => {
     window.location.href = 'login.html';
   });

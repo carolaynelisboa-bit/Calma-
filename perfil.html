@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calmaê – Perfil</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="perfil.css">
+</head>
+<body>
+
+  <!-- Barra de Navegação Superior -->
+  <header class="navbar">
+    <a href="home.html" class="logo" title="Voltar para a Home">
+      <span class="logo-icon"></span>
+      <span class="logo-text">Calmaê</span>
+    </a>
+  </header>
+
+  <!-- Conteúdo Principal -->
+  <main class="profile-section">
+    <div class="bg-wave wave-1"></div>
+    <div class="bg-wave wave-2"></div>
+    <div class="water-ripple"></div>
+
+    <div class="container">
+      <!-- Coluna Esquerda: Mariana Acenando -->
+      <div class="avatar-left">
+        <img src="avatar/acenando.png" alt="Mariana acenando" class="mariana-img" onerror="this.src='mariana-sentada.png'">
+      </div>
+
+      <!-- Coluna Central: Título, Botões de Opções e Sair da Conta -->
+      <div class="center-column">
+        <h1 class="page-title">Perfil</h1>
+        <p class="page-subtitle">Gerencie suas informações e preferências.</p>
+
+        <div class="options-stack">
+          <button type="button" class="option-card" id="btnMeusDados">
+            Meus Dados
+          </button>
+
+          <button type="button" class="option-card" id="btnNotificacoes">
+            Notificações e Lembretes
+          </button>
+
+          <button type="button" class="option-card" id="btnPrivacidade">
+            Privacidade e Segurança
+          </button>
+
+          <button type="button" class="option-card underline-text" id="btnSobre">
+            Sobre o Calmaê
+          </button>
+        </div>
+
+        <button type="button" id="btnSairConta" class="btn-logout">
+          Sair da Conta
+        </button>
+      </div>
+
+      <!-- Coluna Direita: Foto e Resumo do Utilizador -->
+      <div class="user-right">
+        <div class="profile-photo">
+          <svg viewBox="0 0 100 100" width="100%" height="100%">
+            <circle cx="50" cy="50" r="50" fill="#dbeafe"/>
+            <circle cx="50" cy="38" r="17" fill="#f3c6a5"/>
+            <path d="M22 92 C22 68, 78 68, 78 92" fill="#475569"/>
+            <path d="M30 38 C28 15, 72 15, 70 38 L72 62 L62 62 L62 42 L38 42 L38 62 L28 62 Z" fill="#3b261d"/>
+            <circle cx="44" cy="38" r="2" fill="#2b1b17"/>
+            <circle cx="56" cy="38" r="2" fill="#2b1b17"/>
+            <path d="M45 45 Q50 50 55 45" stroke="#2b1b17" stroke-width="2" fill="none" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <h2 id="profileName" class="profile-name">Mariana</h2>
+        <p id="profileBio" class="profile-bio">17 anos • Estudante</p>
+      </div>
+    </div>
+
+    <!-- Aviso Ético Inferior -->
+    <p class="disclaimer">
+      *IA de apoio, não substitui profissional de saúde mental.
+    </p>
+  </main>
+
+  <!-- Modal Interativo para Detalhes das Opções -->
+  <div id="infoModal" class="modal-overlay hidden">
+    <div class="modal-box">
+      <h3 id="modalTitle">Título</h3>
+      <div id="modalBody" class="modal-body"></div>
+      <div class="modal-actions">
+        <button type="button" id="btnCloseModal" class="btn-modal-close">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="perfil.js"></script>
+</body>
+</html>

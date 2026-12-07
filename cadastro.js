@@ -41,9 +41,7 @@ document.addEventListener('DOMContentLoaded', () => {
     formMessage.style.color = '#5b4ce2';
     formMessage.textContent = `Conta criada, ${nome}! Entrando...`;
 
-    setTimeout(() => {
-      window.location.href = 'login.html';
-    }, 600);
+    window.location.href = 'home.html';
   });
 
   linkTermos.addEventListener('click', (e) => {

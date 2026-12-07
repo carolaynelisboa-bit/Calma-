@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calmaê – Chat de Apoio (IA)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="chat.css">
+</head>
+<body>
+
+  <!-- Barra de Navegação Superior -->
+  <header class="navbar">
+    <a href="home.html" class="logo" title="Voltar para a Home">
+      <span class="logo-icon"></span>
+      <span class="logo-text">Calmaê</span>
+    </a>
+
+    <nav class="nav-menu">
+      <button type="button" class="nav-pill" onclick="window.location.href='diario.html'">Diário de Humor</button>
+      <button type="button" class="nav-pill" onclick="window.location.href='rede-apoio.html'">Rede de Apoio</button>
+      <button type="button" class="nav-pill" onclick="window.location.href='perfil.html'">Perfil</button>
+    </nav>
+  </header>
+
+  <!-- Conteúdo Principal -->
+  <main class="chat-section">
+    <div class="bg-wave wave-1"></div>
+    <div class="bg-wave wave-2"></div>
+
+    <div class="container">
+      <h1 class="page-title">Chat de Apoio (IA)</h1>
+
+      <!-- Janela Principal do Chat -->
+      <div class="chat-card">
+        <p class="emergency-banner">
+          *IA de Apoio. Em emergências, ligue 188.
+        </p>
+
+        <!-- Área de Mensagens -->
+        <div id="chatMessages" class="chat-messages">
+          
+          <!-- Mensagem 1: Usuária (Direita) -->
+          <div class="message-row user-row">
+            <div class="message-bubble user-bubble">
+              Olá. Estou me sentindo<br>um pouco ansiosa hoje.
+            </div>
+            <div class="avatar-circle user-avatar">👤</div>
+          </div>
+
+          <!-- Mensagem 2: IA Mariana (Esquerda) -->
+          <div class="message-row bot-row">
+            <div class="avatar-circle bot-avatar">💙</div>
+            <div class="message-bubble bot-bubble" id="welcomeBotMsg">
+              Olá, Mariana. Sinto muito por<br>isso. Estou aqui para te ouvir. O<br>que está acontecendo?
+            </div>
+          </div>
+
+          <!-- Mensagem 3: Cartão de Ações Rápidas (Direita) -->
+          <div class="message-row user-row">
+            <div class="options-card">
+              <p class="options-title">Para te ajudar melhor, você gostaria de:</p>
+              <ul class="options-list">
+                <li><a href="respiracao.html">Fazer uma respiração guiada?</a></li>
+                <li><a href="diario.html">Registrar no diário?</a></li>
+                <li><a href="#" id="optDesabafar">Desabafar um pouco mais?</a></li>
+              </ul>
+            </div>
+            <div class="avatar-circle user-avatar">👤</div>
+          </div>
+
+        </div>
+
+        <!-- Barra de Digitação Inferior -->
+        <form id="chatForm" class="chat-input-bar">
+          <input 
+            type="text" 
+            id="chatInput" 
+            placeholder="Digite sua mensagem..." 
+            autocomplete="off"
+          >
+          <button type="button" id="btnMic" class="bar-icon-btn" title="Falar mensagem">🎤</button>
+          <button type="submit" id="btnSend" class="bar-icon-btn" title="Enviar">➤</button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <script src="chat.js"></script>
+</body>
+</html>
