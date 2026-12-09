@@ -13,107 +13,100 @@
 
   <!-- Barra de Navegação Superior -->
   <header class="navbar">
-    <a href="index.html" class="logo" title="Voltar ao início">
+    <a href="home.html" class="logo" title="Página Inicial">
       <span class="logo-icon"></span>
       <span class="logo-text">Calmaê</span>
     </a>
 
     <nav class="nav-menu">
-      <button class="nav-pill" data-page="chat.html">Chat</button>
-      <button class="nav-pill" data-page="diario.html">Diário de Humor</button>
-      <button class="nav-pill" data-page="rede-apoio.html">Rede de Apoio</button>
-      <button class="nav-pill" data-page="perfil.html">Perfil</button>
+      <button type="button" class="nav-pill" onclick="window.location.href='chat.html'">Chat</button>
+      <button type="button" class="nav-pill" onclick="window.location.href='diario.html'">Diário de Humor</button>
+      <button type="button" class="nav-pill" onclick="window.location.href='rede-apoio.html'">Rede de Apoio</button>
+      <button type="button" class="nav-pill" onclick="window.location.href='perfil.html'">Perfil</button>
     </nav>
   </header>
 
   <!-- Conteúdo Principal -->
-  <main class="main-section">
-    <!-- Ondas decorativas de fundo -->
+  <main class="home-section">
     <div class="bg-wave wave-1"></div>
     <div class="bg-wave wave-2"></div>
     <div class="water-ripple"></div>
 
     <div class="container">
-      <!-- Saudação no Canto Superior Esquerdo -->
+      <!-- Coluna Esquerda: Saudação, Humor, Respiração, Sequência e Frase do Dia -->
       <div class="greeting-box">
-        <h1 id="saudacaoUsuario">Oi, Mariana!</h1>
-        <p>Como você está se sentindo hoje?</p>
+        <h1 id="saudacaoUsuario" class="greeting-title">Oi, carolayne!</h1>
+        <p class="greeting-subtitle">Como você está se sentindo hoje?</p>
+
+        <!-- Cartão de Emojis -->
+        <div class="mood-card">
+          <div class="mood-options">
+            <button type="button" class="mood-btn active" data-mood="Ótimo" data-msg="Que maravilha! Vamos registrar esse bom momento no seu diário.">
+              <span class="emoji mood-otimo">😊</span>
+              <span class="mood-label">Ótimo</span>
+            </button>
+            <button type="button" class="mood-btn" data-mood="Bem" data-msg="Que bom que você está bem! Continue cuidando de você.">
+              <span class="emoji mood-bem">🙂</span>
+              <span class="mood-label">Bem</span>
+            </button>
+            <button type="button" class="mood-btn" data-mood="Neutro" data-msg="Tudo bem ter dias mais calmos e neutros. Estou aqui se precisar.">
+              <span class="emoji mood-neutro">😐</span>
+              <span class="mood-label">Neutro</span>
+            </button>
+            <button type="button" class="mood-btn" data-mood="Ansioso" data-msg="Respire fundo comigo. Que tal fazer 1 minuto de respiração guiada?">
+              <span class="emoji mood-ansioso">😟</span>
+              <span class="mood-label">Ansioso</span>
+            </button>
+            <button type="button" class="mood-btn" data-mood="Triste" data-msg="Sinto muito que esteja assim. Você não está sozinha, podemos conversar.">
+              <span class="emoji mood-triste">😢</span>
+              <span class="mood-label">Triste</span>
+            </button>
+          </div>
+          <p id="moodFeedback" class="mood-feedback">Humor atual: Ótimo — Que maravilha! Vamos registrar esse bom momento no seu diário.</p>
+        </div>
+
+        <!-- Banner Roxo de Respiração -->
+        <div class="breathing-banner">
+          <div class="banner-left">
+            <span class="lotus-icon">🪷</span>
+            <div class="banner-text">
+              <h2>Precisando acalmar agora?</h2>
+              <p>Faça 1 min de respiração guiada.</p>
+            </div>
+          </div>
+          <button type="button" id="btnRespiracao" class="btn-banner" onclick="window.location.href='respiracao.html'">Começar ›</button>
+        </div>
+
+        <!-- Selo Discreto de Sequência de Dias -->
+        <div class="streak-badge" onclick="window.location.href='diario.html'" title="Ver seu progresso no Diário de Humor">
+          <span id="streakText">Você cuidou de você por <strong>5 dias</strong> seguidos 🌱</span>
+          <span class="streak-arrow">Ver diário ›</span>
+        </div>
+
+        <!-- NOVO: Cartão de Frase Acolhedora do Dia -->
+        <div class="quote-card">
+          <div class="quote-header">
+            <span class="quote-tag">✨ Frase Acolhedora do Dia</span>
+            <button type="button" id="btnNewQuote" class="btn-refresh-quote" title="Ver outra frase acolhedora">🔄</button>
+          </div>
+          <p id="dailyQuoteText" class="quote-text">
+            "Você não precisa dar conta de tudo hoje. Um passo de cada vez já é progresso."
+          </p>
+        </div>
       </div>
 
-      <!-- Área Central + Mariana à Direita -->
-      <div class="center-layout">
-        <div class="tools-column">
-          <!-- Card Seletor de Humor -->
-          <div class="mood-card">
-            <div class="mood-options">
-              <button class="mood-btn" data-mood="Ótimo">
-                <span class="emoji mood-otimo">😊</span>
-                <span class="mood-label">Ótimo</span>
-              </button>
-              <button class="mood-btn" data-mood="Bem">
-                <span class="emoji mood-bem">🙂</span>
-                <span class="mood-label">Bem</span>
-              </button>
-              <button class="mood-btn" data-mood="Neutro">
-                <span class="emoji mood-neutro">😐</span>
-                <span class="mood-label">Neutro</span>
-              </button>
-              <button class="mood-btn" data-mood="Ansioso">
-                <span class="emoji mood-ansioso">😟</span>
-                <span class="mood-label">Ansioso</span>
-              </button>
-              <button class="mood-btn" data-mood="Triste">
-                <span class="emoji mood-triste">😢</span>
-                <span class="mood-label">Triste</span>
-              </button>
-            </div>
-            <p id="moodFeedback" class="mood-feedback"></p>
-          </div>
-
-          <!-- Banner de Respiração Guiada -->
-          <div class="breathing-banner">
-            <div class="banner-left">
-              <!-- Ícone de Flor de Lótus -->
-              <svg class="lotus-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M32 18c-5 8-5 18 0 26 5-8 5-18 0-26z"/>
-                <path d="M32 44c-9-3-16-11-15-21 7 2 13 8 15 21z"/>
-                <path d="M32 44c9-3 16-11 15-21-7 2-13 8-15 21z"/>
-                <path d="M32 44c-13 0-22-6-23-14 7-1 15 3 23 14z"/>
-                <path d="M32 44c13 0 22-6 23-14-7-1-15 3-23 14z"/>
-                <line x1="32" y1="10" x2="32" y2="13"/>
-                <line x1="23" y1="13" x2="25" y2="15"/>
-                <line x1="41" y1="13" x2="39" y2="15"/>
-              </svg>
-
-              <div class="banner-divider"></div>
-
-              <div class="banner-text">
-                <strong>Precisando acalmar agora?</strong>
-                <span>Faça 1 min de respiração guiada.</span>
-              </div>
-            </div>
-
-            <button id="btnRespiracao" class="btn-banner">Começar &rsaquo;</button>
-          </div>
-        </div>
-
-        <!-- Ilustração da Mariana -->
-        <div class="avatar-wrapper">
-          <img src="avatar/avatar.sentado.png" alt="Mariana apontando" class="avatar-img">
-        </div>
+      <!-- Coluna Direita: Avatar Mariana Sentada -->
+      <div class="avatar-column">
+        <img id="avatarMarianaHome" src="avatar/avatar.sentado.png" alt="Mariana sentada acolhendo" class="avatar-img"
+             onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='mariana-sentada.png';}else if(this.dataset.tried==='1'){this.dataset.tried='2';this.src='avatar-home.png';}">
       </div>
     </div>
-  </main>
 
-  <!-- Rodapé Ético -->
-  <footer class="footer">
-    <div class="footer-content">
+    <footer class="footer-disclaimer">
       <p>© 2026 Calmaê. Todos os direitos reservados.</p>
-      <p class="disclaimer">
-        Atenção: Sou uma IA de apoio e não substituo um psicólogo ou profissional de saúde mental.
-      </p>
-    </div>
-  </footer>
+      <p>Atenção: Sou uma IA de apoio e não substituo um psicólogo ou profissional de saúde mental.</p>
+    </footer>
+  </main>
 
   <script src="home.js"></script>
 </body>

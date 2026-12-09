@@ -5,7 +5,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const timerDisplay = document.getElementById('timerDisplay');
   const motivationText = document.getElementById('motivationText');
   const btnSair = document.getElementById('btnSair');
-  const navPills = document.querySelectorAll('.nav-pill');
+  const btnMusic = document.getElementById('btnMusic');
 
   const steps = [
     document.getElementById('step1'),
@@ -13,6 +13,88 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('step3')
   ];
 
+  // ================= SINTETIZADOR DE MÚSICA RELAXANTE (OFFLINE) =================
+  let audioCtx = null;
+  let musicPlaying = false;
+  let chordInterval = null;
+  let masterGain = null;
+
+  // Acordes suaves de meditação (Fá Maior 7 -> Dó Maior 9 -> Lá Menor 7 -> Sol Sus4)
+  const acordesRelaxantes = [
+    [174.61, 220.00, 261.63, 329.63],
+    [130.81, 196.00, 246.94, 293.66],
+    [220.00, 261.63, 329.63, 392.00],
+    [196.00, 261.63, 293.66, 392.00]
+  ];
+  let indiceAcorde = 0;
+
+  function tocarAcordeSuave(frequencias) {
+    if (!audioCtx || !musicPlaying) return;
+    const agora = audioCtx.currentTime;
+
+    frequencias.forEach((freq) => {
+      const osc = audioCtx.createOscillator();
+      const noteGain = audioCtx.createGain();
+
+      osc.type = 'sine'; // Onda senoidal pura e aveludada
+      osc.frequency.setValueAtTime(freq, agora);
+
+      // Entrada e saída bem lentas (fade in / fade out de 4 segundos)
+      noteGain.gain.setValueAtTime(0.0001, agora);
+      noteGain.gain.exponentialRampToValueAtTime(0.045, agora + 1.8);
+      noteGain.gain.exponentialRampToValueAtTime(0.0001, agora + 4.2);
+
+      osc.connect(noteGain);
+      noteGain.connect(masterGain);
+
+      osc.start(agora);
+      osc.stop(agora + 4.3);
+    });
+  }
+
+  function iniciarMusicaCalma() {
+    if (!audioCtx) {
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      audioCtx = new AudioContext();
+
+      masterGain = audioCtx.createGain();
+      masterGain.gain.setValueAtTime(0.7, audioCtx.currentTime);
+      masterGain.connect(audioCtx.destination);
+    }
+
+    if (audioCtx.state === 'suspended') {
+      audioCtx.resume();
+    }
+
+    musicPlaying = true;
+    btnMusic.classList.add('playing');
+    btnMusic.textContent = '🔊 Música Calma: Ligada';
+
+    tocarAcordeSuave(acordesRelaxantes[indiceAcorde]);
+    indiceAcorde = (indiceAcorde + 1) % acordesRelaxantes.length;
+
+    chordInterval = setInterval(() => {
+      tocarAcordeSuave(acordesRelaxantes[indiceAcorde]);
+      indiceAcorde = (indiceAcorde + 1) % acordesRelaxantes.length;
+    }, 4000); // Muda de acorde a cada 4 segundos no ritmo da respiração
+  }
+
+  function pararMusicaCalma() {
+    musicPlaying = false;
+    clearInterval(chordInterval);
+    btnMusic.classList.remove('playing');
+    btnMusic.textContent = '🎵 Tocar Música Calma';
+  }
+
+  btnMusic.addEventListener('click', () => {
+    if (musicPlaying) {
+      pararMusicaCalma();
+    } else {
+      iniciarMusicaCalma();
+    }
+  });
+
+  // ================= CICLO DE RESPIRAÇÃO 4-4-4 =================
   const fases = [
     { titulo: 'Inspire', subtitulo: 'pelo nariz', frase: 'Você consegue!', stepIndex: 0, expandir: true },
     { titulo: 'Segure', subtitulo: 'o ar devagar', frase: 'Mantenha a calma...', stepIndex: 1, expandir: true },
@@ -42,8 +124,9 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function formatarTempo(seg) {
-    const s = seg < 10 ? `0${seg}` : seg;
-    return `00:${s}s`;
+    const min = seg === 60 ? '01' : '00';
+    const s = seg === 60 ? '00' : (seg < 10 ? `0${seg}` : seg);
+    return `${min}:${s}s`;
   }
 
   atualizarInterface();
@@ -57,6 +140,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (tempoRestante <= 0) {
       clearInterval(intervalo);
+      pararMusicaCalma();
       timerDisplay.textContent = '00:00s';
       phaseTitle.textContent = 'Muito bem!';
       phaseSubtitle.textContent = 'exercício concluído';
@@ -84,16 +168,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // Botão "Sair" volta para a Home
   btnSair.addEventListener('click', () => {
+    pararMusicaCalma();
     window.location.href = 'home.html';
-  });
-
-  // Todos os botões do menu superior navegam diretamente
-  navPills.forEach((pill) => {
-    pill.addEventListener('click', () => {
-      const destino = pill.getAttribute('data-page');
-      window.location.href = destino;
-    });
   });
 });

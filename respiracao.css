@@ -14,7 +14,6 @@ body {
   overflow-x: hidden;
 }
 
-/* Cabeçalho Superior */
 .navbar {
   background-color: transparent;
   padding: 18px 5%;
@@ -48,7 +47,6 @@ body {
   font-size: 1.7rem;
   font-weight: 800;
   color: #2b4466;
-  letter-spacing: -0.5px;
 }
 
 .nav-menu {
@@ -62,7 +60,7 @@ body {
   background-color: #5b4ce2;
   color: #ffffff;
   border: none;
-  padding: 9px 26px;
+  padding: 9px 28px;
   border-radius: 50px;
   font-size: 0.95rem;
   font-weight: 700;
@@ -77,16 +75,14 @@ body {
   transform: translateY(-2px);
 }
 
-/* Seção Principal */
 .breathing-section {
   flex: 1;
   position: relative;
-  padding: 20px 5% 24px;
+  padding: 10px 5% 30px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   align-items: center;
-  overflow: hidden;
 }
 
 .bg-wave {
@@ -99,7 +95,7 @@ body {
 .wave-1 {
   width: 520px;
   height: 520px;
-  top: -100px;
+  top: -80px;
   right: 8%;
 }
 
@@ -110,246 +106,183 @@ body {
   left: -80px;
 }
 
-.water-ripple {
-  position: absolute;
-  bottom: 18%;
-  left: 48%;
-  transform: translateX(-50%);
-  width: 460px;
-  height: 95px;
-  border-radius: 50%;
-  background: radial-gradient(ellipse at center, rgba(255,255,255,0.5) 0%, rgba(145,190,228,0.25) 45%, transparent 70%);
-  box-shadow: 0 0 0 16px rgba(255, 255, 255, 0.15), 0 0 0 36px rgba(160, 200, 235, 0.12);
-  pointer-events: none;
-}
-
 .container {
-  max-width: 1240px;
+  max-width: 1180px;
   width: 100%;
   margin: auto 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 28px;
+  gap: 30px;
   position: relative;
   z-index: 2;
 }
 
-/* Círculo de Respiração */
-.circle-column {
+.center-column {
+  flex: 1.3;
   display: flex;
-  justify-content: center;
+  flex-direction: column;
   align-items: center;
-  flex: 1;
+  text-align: center;
+}
+
+.page-title {
+  font-size: 2.8rem;
+  font-weight: 800;
+  color: #254b8a;
+}
+
+.page-subtitle {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #365a85;
+  margin-top: 4px;
+  margin-bottom: 14px;
+}
+
+/* Botão da Música Calma */
+.btn-music {
+  background-color: #ffffff;
+  color: #254b8a;
+  border: 2px solid #8bb8e8;
+  padding: 8px 22px;
+  border-radius: 50px;
+  font-size: 0.94rem;
+  font-weight: 800;
+  cursor: pointer;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 14px rgba(44, 74, 110, 0.1);
+  transition: all 0.25s ease;
+}
+
+.btn-music:hover {
+  transform: translateY(-2px);
+  background-color: #eef6ff;
+}
+
+.btn-music.playing {
+  background-color: #5b4ce2;
+  color: #ffffff;
+  border-color: #5b4ce2;
+  box-shadow: 0 6px 18px rgba(91, 76, 226, 0.35);
 }
 
 .breathing-ring {
-  width: 265px;
-  height: 265px;
+  width: 235px;
+  height: 235px;
   border-radius: 50%;
-  background: radial-gradient(circle at 30% 30%, #4b74d1, #27489e);
-  padding: 26px;
+  background: radial-gradient(circle, #ffffff 35%, #cfe5f8 75%, #9ec7ec 100%);
+  border: 6px solid #7ab1e3;
+  box-shadow: 0 12px 32px rgba(91, 148, 204, 0.25);
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 14px 32px rgba(39, 72, 158, 0.28), inset 0 0 18px rgba(255, 255, 255, 0.35);
   cursor: pointer;
   transition: transform 3.8s ease-in-out, box-shadow 3.8s ease-in-out;
 }
 
 .breathing-ring.expand {
-  transform: scale(1.1);
-  box-shadow: 0 18px 42px rgba(39, 72, 158, 0.38), inset 0 0 24px rgba(255, 255, 255, 0.5);
+  transform: scale(1.14);
+  box-shadow: 0 16px 42px rgba(91, 76, 226, 0.32);
 }
 
-.breathing-inner {
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  background-color: #f6f8fc;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  box-shadow: inset 0 4px 12px rgba(44, 74, 110, 0.12);
+.phase-title {
+  font-size: 2.1rem;
+  font-weight: 800;
+  color: #254b8a;
 }
 
-.breathing-inner h1 {
-  font-size: 2.35rem;
-  font-weight: 700;
-  color: #2f517a;
-  line-height: 1.1;
-}
-
-.breathing-inner p {
-  font-size: 1.05rem;
-  font-weight: 600;
-  color: #466992;
-  margin-top: 4px;
-}
-
-.timer-text {
+.phase-subtitle {
   font-size: 0.95rem;
   font-weight: 700;
-  color: #365a85;
-  margin-top: 12px;
+  color: #5b4ce2;
 }
 
-/* Coluna Central (Passos 1-2-3, Frase e Botão Sair) */
-.steps-column {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 22px;
-  flex: 1.2;
+.timer-display {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #254b8a;
+  margin-top: 6px;
 }
 
-.steps-card {
-  background: rgba(244, 249, 254, 0.9);
-  border: 2px solid #9ec2e6;
-  border-radius: 22px;
-  padding: 22px 26px;
+.steps-guide {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 22px;
-  box-shadow: 0 8px 22px rgba(44, 74, 110, 0.08);
-}
-
-.step-item {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
   gap: 10px;
-  padding: 8px 10px;
-  border-radius: 14px;
-  opacity: 0.65;
-  transition: all 0.3s ease;
-}
-
-.step-item.active {
-  opacity: 1;
-  background-color: rgba(107, 164, 217, 0.18);
-  transform: scale(1.06);
-}
-
-.step-badge {
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background-color: #6b9ed4;
-  color: #ffffff;
+  margin-top: 22px;
   font-size: 0.92rem;
-  font-weight: 800;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.step-icon {
-  width: 40px;
-  height: 40px;
-  color: #2c4a6e;
-}
-
-.step-item strong {
-  font-size: 1.05rem;
-  font-weight: 800;
-  color: #2c4a6e;
-  line-height: 1.25;
-}
-
-.step-divider {
-  width: 1.5px;
-  height: 85px;
-  background-color: #a9c7e4;
-}
-
-/* Faixa Motivacional */
-.motivation-pill {
-  background-color: #93b7df;
-  color: #254366;
-  font-size: 1.15rem;
   font-weight: 700;
-  padding: 10px 44px;
-  border-radius: 50px;
-  width: 100%;
-  max-width: 400px;
-  text-align: center;
-  box-shadow: 0 4px 12px rgba(44, 74, 110, 0.08);
+  color: #6b88ab;
+  background: rgba(255, 255, 255, 0.75);
+  padding: 10px 20px;
+  border-radius: 16px;
 }
 
-/* Botão Sair */
-.btn-sair {
+.step.active {
+  color: #5b4ce2;
+  text-decoration: underline;
+}
+
+.motivation-text {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #254b8a;
+  background: rgba(164, 204, 238, 0.45);
+  padding: 8px 28px;
+  border-radius: 50px;
+  margin-top: 14px;
+}
+
+.btn-exit {
+  margin-top: 18px;
   background-color: #5b4ce2;
   color: #ffffff;
   border: none;
-  padding: 10px 44px;
+  padding: 10px 42px;
   border-radius: 50px;
   font-size: 1rem;
   font-weight: 700;
   text-decoration: underline;
   cursor: pointer;
-  box-shadow: 0 6px 16px rgba(91, 76, 226, 0.3);
+  box-shadow: 0 6px 18px rgba(91, 76, 226, 0.3);
   transition: transform 0.2s ease, background-color 0.2s ease;
 }
 
-.btn-sair:hover {
+.btn-exit:hover {
   background-color: #493ad1;
   transform: translateY(-2px);
 }
 
-/* Avatar Mariana Meditando */
 .avatar-column {
+  flex: 1;
   display: flex;
   justify-content: center;
-  flex: 1;
+  align-items: flex-end;
 }
 
 .avatar-img {
-  max-width: 310px;
+  width: 100%;
+  max-width: 380px;
   height: auto;
   display: block;
-  filter: drop-shadow(0 12px 18px rgba(44, 74, 110, 0.15));
+  filter: drop-shadow(0 14px 22px rgba(44, 74, 110, 0.16));
 }
 
-/* Aviso Ético */
 .disclaimer {
   margin-top: 20px;
   font-size: 0.85rem;
   font-weight: 700;
   color: #36567c;
   text-align: center;
-  position: relative;
-  z-index: 5;
 }
 
-/* Responsividade */
-@media (max-width: 980px) {
+@media (max-width: 920px) {
   .container {
     flex-direction: column;
   }
 
-  .breathing-ring {
-    width: 220px;
-    height: 220px;
-    padding: 20px;
-  }
-
   .avatar-img {
-    max-width: 230px;
-  }
-}
-
-@media (max-width: 520px) {
-  .steps-card {
-    gap: 10px;
-    padding: 16px 14px;
-  }
-
-  .step-divider {
-    height: 65px;
+    max-width: 260px;
   }
 }

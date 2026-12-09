@@ -14,16 +14,14 @@ body {
   overflow-x: hidden;
 }
 
-/* Cabeçalho e Menu */
 .navbar {
-  background-color: #ffffff;
-  padding: 14px 5%;
+  background-color: transparent;
+  padding: 18px 5%;
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 16px;
-  box-shadow: 0 2px 10px rgba(44, 74, 110, 0.05);
   position: relative;
   z-index: 10;
 }
@@ -36,8 +34,8 @@ body {
 }
 
 .logo-icon {
-  width: 28px;
-  height: 28px;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
   border: 6px solid #6ba4d9;
   border-right-color: transparent;
@@ -46,10 +44,9 @@ body {
 }
 
 .logo-text {
-  font-size: 1.6rem;
+  font-size: 1.7rem;
   font-weight: 800;
   color: #2b4466;
-  letter-spacing: -0.5px;
 }
 
 .nav-menu {
@@ -63,7 +60,7 @@ body {
   background-color: #5b4ce2;
   color: #ffffff;
   border: none;
-  padding: 9px 26px;
+  padding: 9px 28px;
   border-radius: 50px;
   font-size: 0.95rem;
   font-weight: 700;
@@ -78,15 +75,14 @@ body {
   transform: translateY(-2px);
 }
 
-/* Seção Principal */
-.main-section {
+.home-section {
   flex: 1;
   position: relative;
-  padding: 32px 5% 40px;
+  padding: 12px 6% 28px;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  overflow: hidden;
+  justify-content: space-between;
+  align-items: center;
 }
 
 .bg-wave {
@@ -99,23 +95,23 @@ body {
 .wave-1 {
   width: 520px;
   height: 520px;
-  top: -120px;
+  top: -80px;
   right: 8%;
 }
 
 .wave-2 {
   width: 420px;
   height: 420px;
-  bottom: -140px;
+  bottom: -120px;
   left: -80px;
 }
 
 .water-ripple {
   position: absolute;
-  bottom: 24px;
-  left: 48%;
+  bottom: 10%;
+  left: 50%;
   transform: translateX(-50%);
-  width: 460px;
+  width: 480px;
   height: 95px;
   border-radius: 50%;
   background: radial-gradient(ellipse at center, rgba(255,255,255,0.5) 0%, rgba(145,190,228,0.25) 45%, transparent 70%);
@@ -124,68 +120,62 @@ body {
 }
 
 .container {
-  max-width: 1240px;
+  max-width: 1180px;
   width: 100%;
-  margin: 0 auto;
+  margin: auto;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
   position: relative;
   z-index: 2;
 }
 
-/* Saudação */
 .greeting-box {
-  margin-bottom: 18px;
+  flex: 1.3;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  min-width: 0;
 }
 
-.greeting-box h1 {
-  font-size: 2.7rem;
-  font-weight: 700;
-  color: #2f517a;
+.greeting-title {
+  font-size: 2.85rem;
+  font-weight: 800;
+  color: #254b8a;
   line-height: 1.15;
 }
 
-.greeting-box p {
-  font-size: 1.05rem;
+.greeting-subtitle {
+  font-size: 1.12rem;
   font-weight: 600;
-  color: #466992;
-  margin-top: 4px;
+  color: #365a85;
+  margin-top: 6px;
+  margin-bottom: 18px;
 }
 
-/* Layout Central + Mariana */
-.center-layout {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 30px;
-}
-
-.tools-column {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 24px;
-  padding-left: 8%;
-}
-
-/* Card de Humor */
 .mood-card {
-  background: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(6px);
-  padding: 16px 26px;
-  border-radius: 20px;
+  background: #ffffff;
+  padding: 15px 24px;
+  border-radius: 22px;
   box-shadow: 0 10px 26px rgba(44, 74, 110, 0.1);
+  margin-bottom: 16px;
+  max-width: 100%;
 }
 
 .mood-options {
   display: flex;
-  gap: 20px;
+  gap: 14px;
+  flex-wrap: wrap;
 }
 
 .mood-btn {
-  background: none;
+  background: transparent;
   border: 2px solid transparent;
   border-radius: 14px;
-  padding: 8px 10px;
+  padding: 8px 12px;
   cursor: pointer;
   display: flex;
   flex-direction: column;
@@ -195,20 +185,19 @@ body {
 }
 
 .mood-btn:hover {
-  transform: scale(1.1);
-  background-color: #f0f6fc;
+  transform: scale(1.06);
+  background-color: #f0f5fb;
 }
 
 .mood-btn.active {
-  border-color: #5b4ce2;
-  background-color: #eef2ff;
-  transform: scale(1.08);
+  background-color: #dce6f5;
+  border-color: #8ba6cc;
 }
 
 .emoji {
-  font-size: 2rem;
-  width: 48px;
-  height: 48px;
+  font-size: 1.85rem;
+  width: 46px;
+  height: 46px;
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -224,162 +213,204 @@ body {
 .mood-label {
   font-size: 0.88rem;
   font-weight: 700;
-  color: #3b597d;
+  color: #2c4a6e;
 }
 
 .mood-feedback {
-  font-size: 0.85rem;
+  font-size: 0.9rem;
   font-weight: 700;
   color: #5b4ce2;
-  text-align: center;
-  margin-top: 8px;
-  min-height: 18px;
+  margin-top: 10px;
 }
 
-/* Banner de Respiração Guiada */
 .breathing-banner {
-  background: linear-gradient(90deg, #4f67c4 0%, #5c75d4 100%);
+  background-color: #5b4ce2;
   color: #ffffff;
-  padding: 16px 24px;
-  border-radius: 20px;
+  border-radius: 22px;
+  padding: 16px 26px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
+  gap: 20px;
+  box-shadow: 0 10px 26px rgba(91, 76, 226, 0.3);
+  max-width: 520px;
   width: 100%;
-  max-width: 530px;
-  box-shadow: 0 10px 24px rgba(79, 103, 196, 0.28);
 }
 
 .banner-left {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 16px;
 }
 
 .lotus-icon {
-  width: 44px;
-  height: 44px;
-  color: #dbe6ff;
-  flex-shrink: 0;
+  font-size: 2rem;
+  padding-right: 14px;
+  border-right: 1.5px solid rgba(255, 255, 255, 0.3);
 }
 
-.banner-divider {
-  width: 1.5px;
-  height: 40px;
-  background-color: rgba(255, 255, 255, 0.45);
-}
-
-.banner-text {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.3;
-}
-
-.banner-text strong {
-  font-size: 1.02rem;
+.banner-text h2 {
+  font-size: 1.06rem;
   font-weight: 800;
 }
 
-.banner-text span {
-  font-size: 0.92rem;
-  color: #e8efff;
+.banner-text p {
+  font-size: 0.88rem;
+  color: #e0e7ff;
 }
 
 .btn-banner {
   background-color: #ffffff;
-  color: #4f67c4;
+  color: #5b4ce2;
   border: none;
-  padding: 10px 20px;
+  padding: 10px 24px;
   border-radius: 50px;
   font-size: 0.95rem;
   font-weight: 800;
   cursor: pointer;
   white-space: nowrap;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
   transition: transform 0.2s ease, background-color 0.2s ease;
 }
 
 .btn-banner:hover {
-  background-color: #f2f5ff;
-  transform: scale(1.04);
+  background-color: #f0f4ff;
+  transform: scale(1.05);
 }
 
-/* Avatar Mariana */
-.avatar-wrapper {
-  flex-shrink: 0;
+/* Selo Discreto de Sequência de Dias */
+.streak-badge {
+  margin-top: 14px;
+  background-color: rgba(255, 255, 255, 0.82);
+  border: 1.5px solid #c5ddf5;
+  border-radius: 50px;
+  padding: 9px 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  max-width: 520px;
+  width: 100%;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #254b8a;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(44, 74, 110, 0.06);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.streak-badge:hover {
+  background-color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.streak-badge strong {
+  color: #2d6a4f;
+  font-weight: 800;
+}
+
+.streak-arrow {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #5b4ce2;
+  text-decoration: underline;
+  white-space: nowrap;
+}
+
+/* NOVO: Cartão de Frase Acolhedora do Dia */
+.quote-card {
+  margin-top: 14px;
+  background-color: #f9f7f2;
+  border-left: 5px solid #6ba4d9;
+  border-radius: 18px;
+  padding: 14px 20px;
+  max-width: 520px;
+  width: 100%;
+  box-shadow: 0 8px 22px rgba(44, 74, 110, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.quote-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.quote-tag {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #5b4ce2;
+  letter-spacing: 0.2px;
+}
+
+.btn-refresh-quote {
+  background-color: #e6effa;
+  border: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition: transform 0.35s ease, background-color 0.2s ease;
+}
+
+.btn-refresh-quote:hover {
+  background-color: #d2e4f8;
+  transform: rotate(180deg);
+}
+
+.quote-text {
+  font-size: 0.95rem;
+  font-weight: 700;
+  font-style: italic;
+  color: #2c4a6e;
+  line-height: 1.45;
+  transition: opacity 0.25s ease;
+}
+
+.avatar-column {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
 }
 
 .avatar-img {
-  max-width: 310px;
+  width: 100%;
+  max-width: 360px;
   height: auto;
   display: block;
-  filter: drop-shadow(0 12px 18px rgba(44, 74, 110, 0.15));
+  filter: drop-shadow(0 14px 22px rgba(44, 74, 110, 0.16));
 }
 
-/* Rodapé */
-.footer {
-  background-color: #c2d9ed;
-  padding: 14px 5%;
-  border-top: 1px solid rgba(44, 74, 110, 0.08);
-  position: relative;
-  z-index: 10;
-}
-
-.footer-content {
-  max-width: 1240px;
-  margin: 0 auto;
+.footer-disclaimer {
+  width: 100%;
+  margin-top: 22px;
   font-size: 0.85rem;
+  font-weight: 700;
   color: #36567c;
-  line-height: 1.45;
+  text-align: center;
+  position: relative;
+  z-index: 5;
 }
 
-.disclaimer {
-  font-weight: 600;
-}
-
-/* Responsividade */
-@media (max-width: 960px) {
-  .center-layout {
+@media (max-width: 920px) {
+  .container {
     flex-direction: column;
-  }
-
-  .tools-column {
-    padding-left: 0;
-    width: 100%;
+    text-align: center;
   }
 
   .greeting-box {
+    align-items: center;
     text-align: center;
   }
 
   .avatar-img {
-    max-width: 240px;
-  }
-}
-
-@media (max-width: 600px) {
-  .mood-options {
-    gap: 8px;
-  }
-
-  .emoji {
-    width: 40px;
-    height: 40px;
-    font-size: 1.6rem;
-  }
-
-  .breathing-banner {
-    flex-direction: column;
-    text-align: center;
-  }
-
-  .banner-left {
-    flex-direction: column;
-  }
-
-  .banner-divider {
-    width: 60px;
-    height: 1.5px;
+    max-width: 250px;
   }
 }

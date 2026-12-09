@@ -29,99 +29,80 @@
   <main class="diary-section">
     <div class="bg-wave wave-1"></div>
     <div class="bg-wave wave-2"></div>
-    <div class="water-ripple"></div>
 
     <div class="container">
       <h1 class="page-title">Diário de Humor</h1>
 
-      <!-- Área de Avatar + Caixa de Texto -->
-      <div class="entry-row">
-        <div class="user-profile-box">
-          <div class="user-avatar">
-            <svg viewBox="0 0 100 100" width="100%" height="100%">
-              <circle cx="50" cy="50" r="50" fill="#dbeafe"/>
-              <circle cx="50" cy="38" r="18" fill="#a86b4c"/>
-              <path d="M22 92 C22 68, 78 68, 78 92" fill="#ffffff"/>
-              <path d="M32 35 C28 18, 72 18, 68 35 C74 45, 68 58, 62 52 C56 42, 44 42, 38 52 C32 58, 26 45, 32 35 Z" fill="#2b1b17"/>
-              <circle cx="44" cy="38" r="2" fill="#2b1b17"/>
-              <circle cx="56" cy="38" r="2" fill="#2b1b17"/>
-              <path d="M45 45 Q50 49 55 45" stroke="#2b1b17" stroke-width="2" fill="none" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <span id="userNameDisplay" class="user-name">Mariana</span>
+      <!-- Área de Escrita + Avatar -->
+      <div class="entry-wrapper">
+        <div class="user-profile-badge">
+          <div class="user-circle">👤</div>
+          <span id="diaryUserName" class="user-name">carolayne</span>
         </div>
 
-        <div class="journal-box">
-          <p class="journal-prompt">
-            O que está acontecendo? Como você se sente?<br>
-            (Escreva ou use o microfone) - Conte-nos mais<br>
-            detalhes sobre o seu dia...
+        <div class="note-card">
+          <p class="note-prompt">
+            O que está acontecendo? Como você se sente? (Escreva ou use o microfone) - Conte-nos mais detalhes sobre o seu dia...
           </p>
-
-          <div class="input-bottom-row">
-            <textarea 
-              id="journalText" 
-              rows="2" 
-              placeholder="Digite sua mensagem..."
-            ></textarea>
-
-            <div class="box-actions">
-              <button type="button" id="btnMic" class="icon-btn" title="Gravar por voz">
-                <svg viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z"/>
-                </svg>
-              </button>
-
-              <button type="button" id="btnQuickSend" class="icon-btn" title="Salvar texto">
-                <svg viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M3 4l18 8-18 8 3.5-8L3 4z"/>
-                </svg>
-              </button>
-            </div>
+          <textarea id="diaryText" placeholder="Digite sua mensagem..." rows="2"></textarea>
+          <div class="note-actions">
+            <button type="button" id="btnMicDiary" class="icon-btn" title="Gravar por voz">🎤</button>
+            <button type="button" id="btnSendDiary" class="icon-btn" title="Salvar agora">➤</button>
           </div>
         </div>
       </div>
 
       <!-- Seletor de Humor -->
-      <div class="mood-card">
-        <div class="mood-options">
-          <button type="button" class="mood-btn" data-mood="Ótimo">
-            <span class="emoji mood-otimo">😊</span>
-            <span class="mood-label">Ótimo</span>
-          </button>
-          <button type="button" class="mood-btn" data-mood="Bem">
-            <span class="emoji mood-bem">🙂</span>
-            <span class="mood-label">Bem</span>
-          </button>
-          <button type="button" class="mood-btn" data-mood="Neutro">
-            <span class="emoji mood-neutro">😐</span>
-            <span class="mood-label">Neutro</span>
-          </button>
-          <button type="button" class="mood-btn active" data-mood="Ansioso">
-            <span class="emoji mood-ansioso">😟</span>
-            <span class="mood-label">Ansioso</span>
-          </button>
-          <button type="button" class="mood-btn" data-mood="Triste">
-            <span class="emoji mood-triste">😢</span>
-            <span class="mood-label">Triste</span>
-          </button>
-        </div>
+      <div class="mood-selector-card">
+        <button type="button" class="mood-btn" data-mood="Ótimo">
+          <span class="emoji mood-otimo">😊</span>
+          <span>Ótimo</span>
+        </button>
+        <button type="button" class="mood-btn" data-mood="Bem">
+          <span class="emoji mood-bem">🙂</span>
+          <span>Bem</span>
+        </button>
+        <button type="button" class="mood-btn" data-mood="Neutro">
+          <span class="emoji mood-neutro">😐</span>
+          <span>Neutro</span>
+        </button>
+        <button type="button" class="mood-btn" data-mood="Ansioso">
+          <span class="emoji mood-ansioso">😟</span>
+          <span>Ansioso</span>
+        </button>
+        <button type="button" class="mood-btn active" data-mood="Triste">
+          <span class="emoji mood-triste">😢</span>
+          <span>Triste</span>
+        </button>
       </div>
 
-      <!-- Mensagem de confirmação -->
-      <p id="statusMessage" class="status-message"></p>
+      <p id="selectedMoodLabel" class="selected-mood-label">Humor selecionado: Triste</p>
 
-      <!-- Botão Salvar Registro -->
-      <button type="button" id="btnSalvar" class="btn-salvar">Salvar Registro</button>
+      <button type="button" id="btnSalvarRegistro" class="btn-save">Salvar Registro</button>
 
-      <!-- Lista de Registros Anteriores -->
-      <div id="savedEntriesContainer" class="saved-entries"></div>
+      <!-- Cartão Único: Gráfico Interativo dos Dias -->
+      <section class="chart-panel">
+        <div class="panel-header">
+          <h2>📊 Evolução dos Últimos Dias</h2>
+          <span id="totalRegistrosBadge" class="badge-info">Clique em um dia para ler</span>
+        </div>
+
+        <div id="moodChart" class="bar-chart-container"></div>
+
+        <!-- Caixa que abre ao clicar em qualquer barra do gráfico -->
+        <div id="dayNotePreview" class="day-note-preview">
+          <div class="preview-top">
+            <span id="previewBadge" class="preview-badge">😐 Neutro • 09/12</span>
+            <button type="button" id="btnDeleteSelected" class="btn-delete-note" title="Apagar este registro">🗑️ Apagar</button>
+          </div>
+          <p id="previewText" class="preview-text">Clique em uma barra acima para ver o que você escreveu nesse dia.</p>
+        </div>
+      </section>
+
+      <p class="disclaimer">
+        *IA de apoio, não substitui profissional de saúde mental.
+      </p>
     </div>
-
-    <!-- Aviso Ético Inferior -->
-    <p class="disclaimer">
-      *IA de apoio, não substitui profissional de saúde mental.
-    </p>
   </main>
 
   <script src="diario.js"></script>
